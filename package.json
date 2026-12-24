@@ -1,0 +1,142 @@
+{
+  "name": "react-jsdoc-templates",
+  "displayName": "React JSDoc Templates",
+  "description": "JSDoc 헤더가 붙은 React 페이지/위젯/컴포넌트/커스텀 훅/API 함수/타입 템플릿 생성기",
+  "version": "0.0.1",
+  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kingkiboots/react-jsdoc-templates.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "reactTemplate.create",
+        "title": "템플릿 생성...",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.createPage",
+        "title": "페이지 (Page)",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.createWidget",
+        "title": "위젯 (Widget)",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.createComponent",
+        "title": "컴포넌트 (Component)",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.createHook",
+        "title": "커스텀 훅 (Hook)",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.createApi",
+        "title": "API 함수",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.createType",
+        "title": "타입 (Type)",
+        "category": "React Template"
+      },
+      {
+        "command": "reactTemplate.addHistory",
+        "title": "수정 이력(@history) 추가",
+        "category": "React Template"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "reactTemplate.explorer",
+        "label": "React 템플릿 생성"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "reactTemplate.explorer",
+          "group": "navigation@10"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "reactTemplate.addHistory",
+          "when": "editorLangId == typescript || editorLangId == typescriptreact",
+          "group": "1_modification@99"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "reactTemplate.addHistory",
+          "when": "editorIsOpen"
+        }
+      ],
+      "reactTemplate.explorer": [
+        {
+          "command": "reactTemplate.createPage",
+          "group": "1_ui@1"
+        },
+        {
+          "command": "reactTemplate.createWidget",
+          "group": "1_ui@2"
+        },
+        {
+          "command": "reactTemplate.createComponent",
+          "group": "1_ui@3"
+        },
+        {
+          "command": "reactTemplate.createHook",
+          "group": "2_logic@1"
+        },
+        {
+          "command": "reactTemplate.createApi",
+          "group": "2_logic@2"
+        },
+        {
+          "command": "reactTemplate.createType",
+          "group": "2_logic@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "React JSDoc Templates",
+      "properties": {
+        "reactTemplate.author": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "`@author`에 들어갈 이름. 비워두면 `git config user.name` 값을 사용합니다."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3"
+  }
+}
