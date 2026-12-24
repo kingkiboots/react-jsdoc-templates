@@ -4,6 +4,7 @@
   "description": "JSDoc 헤더가 붙은 React 페이지/위젯/컴포넌트/커스텀 훅/API 함수/타입 템플릿 생성기",
   "version": "0.0.1",
   "publisher": "local",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/kingkiboots/react-jsdoc-templates.git"
@@ -131,7 +132,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "vsce package --skip-license"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

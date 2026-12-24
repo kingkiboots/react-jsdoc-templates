@@ -2,6 +2,17 @@
 
 React 페이지 / 위젯 / 컴포넌트 / 커스텀 훅 / API 함수 / 타입 파일을 **정해진 JSDoc 헤더**와 함께 만들어 주는 VS Code 확장입니다.
 
+## 설치
+
+1. [Releases](https://github.com/kingkiboots/react-jsdoc-templates/releases/latest)에서 최신 `react-jsdoc-templates-<버전>.vsix`를 내려받습니다.
+2. 설치합니다.
+   ```bash
+   code --install-extension react-jsdoc-templates-<버전>.vsix
+   ```
+   또는 VS Code 확장 탭 → 우측 상단 `···` → **Install from VSIX...**
+
+VS Code 1.90 이상이 필요합니다.
+
 ## JSDoc 형식
 
 ```ts
@@ -76,3 +87,7 @@ npm run compile      # 또는 VS Code에서 F5 → 확장 개발 호스트 창�
 npm run package      # react-jsdoc-templates-<버전>.vsix 생성
 code --install-extension react-jsdoc-templates-0.0.1.vsix
 ```
+
+## License
+
+[MIT](LICENSE)

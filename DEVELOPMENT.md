@@ -175,7 +175,7 @@ npx vsce ls                 # .vsix에 들어갈 파일 목록만 확인
 ```
 
 `npm run package`는 내부적으로 `vscode:prepublish`(= `compile`)를 먼저 실행하므로 따로 컴파일하지 않아도 됩니다.
-`--skip-license` 플래그는 LICENSE 파일이 없다는 확인 질문을 건너뛰기 위한 것입니다. LICENSE 파일을 추가하면 빼도 됩니다.
+`LICENSE`(MIT) 파일은 `.vsix`에 자동으로 포함됩니다.
 `package.json`에 `repository`(GitHub 주소)가 있어서, README의 상대 경로 링크/이미지는 vsce가 GitHub 주소로 바꿔 줍니다.
 
 ### 버전 올려서 다시 배포
@@ -192,8 +192,26 @@ code --install-extension react-jsdoc-templates-0.0.2.vsix --force
 또는 VS Code 확장 탭 → 우측 상단 `···` → **Install from VSIX...**
 같은 `publisher.name`이면 기존 버전 위에 덮어써집니다. 설치 후 **Developer: Reload Window**를 실행하세요.
 
-### 팀에 배포
-- **가장 간단한 방법:** `.vsix` 파일을 공유하고 각자 위 명령으로 설치합니다.
+### 팀에 배포 (GitHub Releases)
+
+`.vsix`는 git에 커밋하지 않고(`.gitignore`) **GitHub Releases**에 올립니다. 팀원은 릴리스 페이지에서 내려받아 설치합니다.
+릴리스 목록: https://github.com/kingkiboots/react-jsdoc-templates/releases
+
+새 버전을 올리는 순서입니다 (먼저 바뀐 내용을 모두 커밋해서 작업 트리를 깨끗하게 만드세요).
+
+```bash
+npm run package -- patch     # 버전 0.0.1 → 0.0.2 + "0.0.2" 커밋과 v0.0.2 태그 자동 생성 + .vsix 생성
+git push --follow-tags       # 커밋과 태그 푸시
+gh release create v0.0.2 react-jsdoc-templates-0.0.2.vsix --title "v0.0.2" --notes "변경 내용 요약"
+```
+
+- git 저장소 안에서 버전을 올리면 vsce가 `npm version`을 호출해서 커밋과 태그를 자동으로 만듭니다. 커밋하지 않은 변경이 있으면 실패합니다.
+- `--notes` 대신 `--generate-notes`를 쓰면 지난 릴리스 이후 커밋 목록으로 노트가 자동 작성됩니다.
+- 이 PC에서는 `gh`가 `~/.local/bin/gh`에 설치되어 있습니다 (PATH에 없으면 전체 경로로 실행).
+- 잘못 올렸으면 `gh release delete v0.0.2 --cleanup-tag`로 릴리스와 태그를 함께 지울 수 있습니다.
+
+그 밖의 방법:
+- **파일 직접 공유:** `.vsix` 파일을 메신저 등으로 보내고 각자 위 설치 명령으로 설치합니다.
 - **Marketplace에 공개:** `package.json`의 `publisher`를 실제 publisher ID로 바꾸고 → Azure DevOps에서 PAT를 발급받아 `npx vsce login <publisher>` → `npx vsce publish` 순서로 진행합니다.
 
 ### 번들러(esbuild)를 안 쓰는 이유 / 써야 할 때
